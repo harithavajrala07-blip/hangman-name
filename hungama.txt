@@ -1,0 +1,29 @@
+import random
+words = ["apple", "tiger", "chair", "python", "school"]
+word = random.choice(words)
+display = ["_"] * len(word)
+chances = 6
+print("=== HANGMAN GAME ===")
+while chances > 0 and "_" in display:
+    print("\nCurrent word:", end=" ")
+    for letter in display:
+        print(letter, end=" ")
+    print("\nChances left:", chances)
+    guess = input("Enter a letter: ").lower()
+    if len(guess) != 1:
+        print("Please enter only ONE letter!")
+        continue
+    if guess in word:
+         for i in range(len(word)):
+             if word[i] == guess:
+                display[i] = guess
+         print("Correct Guess!")
+
+    else:
+        chances -= 1
+        print("Wrong Guess!")
+if "_" not in display:
+    print("\nYou Win! The word is:", word)
+
+else:
+    print("\nYou Lose! The word is:", word)
